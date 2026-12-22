@@ -21,12 +21,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Instalacja SDK
+      - name: Konfiguracja Android SDK
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -36,7 +35,7 @@ jobs:
       - name: Budowanie APK
         run: gradle :app:assembleDebug
 
-      - name: Zapisz APK
+      - name: Zapis APK
         uses: actions/upload-artifact@v4
         with:
           name: KacPOS-APK
